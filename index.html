@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #car {
+            position: absolute;
+            left: 0px;
+            top: 0px;
+            width: 200px;
+        }
+
+        .person{
+            position: absolute;
+            width: 30px;
+        }
+
+        #person1{left: 400px; top: 600px;}
+        #person2{left: 600px; top: 400px;}
+        #person3{left: 1400px; top: 200px;}
+        #person4{left: 1200px; top: 500px;}
+    </style>
+</head>
+<body>
+    <img src="img/car.png" id="car" alt="">
+    <img src="img/person.png" id="person1" class="person">
+    <img src="img/person.png" id="person2" class="person">
+    <img src="img/person.png" id="person3" class="person">
+    <img src="img/person.png" id="person4" class="person">
+<script>
+const car = document.getElementById("car");
+const people = document.querySelectorAll(".person");
+
+let carX = 0;
+let carY = 0;
+
+document.addEventListener("keydown", (e) => {
+
+    let nextX = carX;
+    let nextY = carY;
+
+    if (e.key === "ArrowUp") nextY -= 50;
+    if (e.key === "ArrowDown") nextY += 50;
+    if (e.key === "ArrowLeft") nextX -= 50;
+    if (e.key === "ArrowRight") nextX += 50;
+
+    car.style.left = nextX + "px";
+    car.style.top = nextY + "px";
+
+    let collision = false;
+    people.forEach(p => {
+        if (isColliding(car, p)) {
+            collision = true;
+        }
+    });
+
+    car.style.left = carX + "px";
+    car.style.top = carY + "px";
+
+    if (!collision) {
+        carX = nextX;
+        carY = nextY;
+        car.style.left = carX + "px";
+        car.style.top = carY + "px";
+    } else {
+        alert("Potrąciłeś osobę!");
+    }
+
+});
+
+const isColliding = (a, b) => {
+    const r1 = a.getBoundingClientRect();
+    const r2 = b.getBoundingClientRect();
+
+    return !(
+        r1.top >= r2.bottom ||
+        r1.bottom <= r2.top ||
+        r1.left >= r2.right ||
+        r1.right <= r2.left
+    );
+};
+</script>
+
+</body>
+</html>
